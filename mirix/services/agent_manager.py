@@ -137,6 +137,15 @@ class AgentManager:
             tool_names.extend(META_MEMORY_TOOLS + UNIVERSAL_MEMORY_TOOLS)
         if agent_create.agent_type == AgentType.reflexion_agent:
             tool_names.extend(SEARCH_MEMORY_TOOLS + CHAT_AGENT_TOOLS + UNIVERSAL_MEMORY_TOOLS + EXTRAS_TOOLS)
+        if agent_create.agent_type == AgentType.auto_dream_agent:
+            tool_names.extend(
+                EPISODIC_MEMORY_TOOLS
+                + SEMANTIC_MEMORY_TOOLS
+                + PROCEDURAL_MEMORY_TOOLS
+                + RESOURCE_MEMORY_TOOLS
+                + KNOWLEDGE_VAULT_TOOLS
+                + UNIVERSAL_MEMORY_TOOLS
+            )
 
         # Remove duplicates
         tool_names = list(set(tool_names))

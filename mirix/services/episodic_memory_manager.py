@@ -456,7 +456,7 @@ class EpisodicMemoryManager:
                     EpisodicEvent.user_id == user_id,
                     EpisodicEvent.is_deleted == False,
                 )
-                .values(is_deleted=True, updated_at=datetime.now(dt.UTC))
+                .values(is_deleted=True, updated_at=datetime.now(dt.timezone.utc))
             )
 
             await session.commit()

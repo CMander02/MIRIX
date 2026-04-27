@@ -36,6 +36,7 @@ from mirix.agent import (
     SemanticMemoryAgent,
     save_agent,
 )
+from mirix.agent.auto_dream_agent import AutoDreamAgent
 from mirix.config import MirixConfig
 
 # TODO use custom interface
@@ -685,6 +686,8 @@ class AsyncServer(Server):
                 agent = ReflexionAgent(agent_state=agent_state, **common_kwargs)
             elif agent_state.agent_type == AgentType.background_agent:
                 agent = BackgroundAgent(agent_state=agent_state, **common_kwargs)
+            elif agent_state.agent_type == AgentType.auto_dream_agent:
+                agent = AutoDreamAgent(agent_state=agent_state, **common_kwargs)
             else:
                 raise ValueError(f"Invalid agent type {agent_state.agent_type}")
 

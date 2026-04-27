@@ -1,6 +1,7 @@
 import json
 import re
 import string
+from datetime import datetime
 from typing import Any, Dict, List, Optional
 
 from rank_bm25 import BM25Okapi
@@ -568,6 +569,8 @@ class ProceduralMemoryManager:
         scopes: Optional[List[str]] = None,
         use_cache: bool = True,
         similarity_threshold: Optional[float] = None,
+        start_date: Optional[datetime] = None,
+        end_date: Optional[datetime] = None,
     ) -> List[PydanticProceduralMemoryItem]:
         """
         List procedural memory items with various search methods.
@@ -712,6 +715,11 @@ class ProceduralMemoryManager:
                     query_stmt, ProceduralMemoryItem, filter_tags, scopes=scopes
                 )
 
+                if start_date is not None:
+                    query_stmt = query_stmt.where(ProceduralMemoryItem.created_at >= start_date)
+                if end_date is not None:
+                    query_stmt = query_stmt.where(ProceduralMemoryItem.created_at <= end_date)
+
                 if limit:
                     query_stmt = query_stmt.limit(limit)
                 result = await session.execute(query_stmt)
@@ -743,6 +751,11 @@ class ProceduralMemoryManager:
                 base_query = apply_filter_tags_sqlalchemy(
                     base_query, ProceduralMemoryItem, filter_tags, scopes=scopes
                 )
+
+                if start_date is not None:
+                    base_query = base_query.where(ProceduralMemoryItem.created_at >= start_date)
+                if end_date is not None:
+                    base_query = base_query.where(ProceduralMemoryItem.created_at <= end_date)
 
                 if search_method == "embedding":
                     main_query = await build_query(

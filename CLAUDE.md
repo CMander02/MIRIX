@@ -85,6 +85,24 @@ make check    # format + lint + test
 - Only 5 intentional sync touch-points exist (LangFuse, Gmail OAuth, SQLAlchemy DDL at startup, cleanup job entry, pure CPU helpers) — do not add more
 - Use `asyncio.to_thread()` to wrap any unavoidably sync third-party calls
 
+## Agentspace (Discussion & Design Records)
+Save discussions with the user, design plans, and summary documents into `./agentspace/`.
+Each document must start with this exact frontmatter (use system time, not guessed time):
+
+```markdown
+---
+title:
+created: YYYY-MM-DD HH:MM:SS
+last_modified: YYYY-MM-DD HH:MM:SS
+abstract:
+---
+```
+
+- `created` is set once when the file is first written and never changed afterwards
+- `last_modified` must be refreshed to the current system time on every edit
+- Get the system time via `date "+%Y-%m-%d %H:%M:%S"` — never invent a timestamp
+- `abstract` should be a one- or two-sentence summary of the document's content
+
 ## Commit Convention
 Prefix commits with the Jira ticket: `[VEPEAGE-NNN] Description`
 

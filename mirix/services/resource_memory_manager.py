@@ -1,6 +1,7 @@
 import json
 import re
 import string
+from datetime import datetime
 from typing import List, Optional
 
 from rank_bm25 import BM25Okapi
@@ -521,6 +522,8 @@ class ResourceMemoryManager:
         scopes: Optional[List[str]] = None,
         use_cache: bool = True,
         similarity_threshold: Optional[float] = None,
+        start_date: Optional[datetime] = None,
+        end_date: Optional[datetime] = None,
     ) -> List[PydanticResourceMemoryItem]:
         """
         Retrieve resource memory items according to the query.
@@ -668,6 +671,11 @@ class ResourceMemoryManager:
                     query_stmt, ResourceMemoryItem, filter_tags, scopes=scopes
                 )
 
+                if start_date is not None:
+                    query_stmt = query_stmt.where(ResourceMemoryItem.created_at >= start_date)
+                if end_date is not None:
+                    query_stmt = query_stmt.where(ResourceMemoryItem.created_at <= end_date)
+
                 if limit:
                     query_stmt = query_stmt.limit(limit)
                 result = await session.execute(query_stmt)
@@ -698,6 +706,11 @@ class ResourceMemoryManager:
             base_query = apply_filter_tags_sqlalchemy(
                 base_query, ResourceMemoryItem, filter_tags, scopes=scopes
             )
+
+            if start_date is not None:
+                base_query = base_query.where(ResourceMemoryItem.created_at >= start_date)
+            if end_date is not None:
+                base_query = base_query.where(ResourceMemoryItem.created_at <= end_date)
 
             if search_method == "string_match":
                 main_query = base_query.where(

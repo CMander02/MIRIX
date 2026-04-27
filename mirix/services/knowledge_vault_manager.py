@@ -1,6 +1,7 @@
 import json
 import re
 import string
+from datetime import datetime
 from typing import Any, Dict, List, Optional
 
 from rank_bm25 import BM25Okapi
@@ -623,6 +624,8 @@ class KnowledgeVaultManager:
         scopes: Optional[List[str]] = None,
         use_cache: bool = True,
         similarity_threshold: Optional[float] = None,
+        start_date: Optional[datetime] = None,
+        end_date: Optional[datetime] = None,
     ) -> List[PydanticKnowledgeVaultItem]:
         """
         Retrieve knowledge vault items according to the query.
@@ -772,6 +775,11 @@ class KnowledgeVaultManager:
 
                 query_stmt = apply_filter_tags_sqlalchemy(query_stmt, KnowledgeVaultItem, filter_tags, scopes=scopes)
 
+                if start_date is not None:
+                    query_stmt = query_stmt.where(KnowledgeVaultItem.created_at >= start_date)
+                if end_date is not None:
+                    query_stmt = query_stmt.where(KnowledgeVaultItem.created_at <= end_date)
+
                 if limit:
                     query_stmt = query_stmt.limit(limit)
                 result = await session.execute(query_stmt)
@@ -804,6 +812,11 @@ class KnowledgeVaultManager:
                 from mirix.database.filter_tags_query import apply_filter_tags_sqlalchemy
 
                 base_query = apply_filter_tags_sqlalchemy(base_query, KnowledgeVaultItem, filter_tags, scopes=scopes)
+
+                if start_date is not None:
+                    base_query = base_query.where(KnowledgeVaultItem.created_at >= start_date)
+                if end_date is not None:
+                    base_query = base_query.where(KnowledgeVaultItem.created_at <= end_date)
 
                 if search_method == "embedding":
                     embed_query = True

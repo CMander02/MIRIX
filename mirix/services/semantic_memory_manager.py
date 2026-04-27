@@ -599,6 +599,8 @@ class SemanticMemoryManager:
         scopes: Optional[List[str]] = None,
         use_cache: bool = True,
         similarity_threshold: Optional[float] = None,
+        start_date: Optional[datetime] = None,
+        end_date: Optional[datetime] = None,
     ) -> List[PydanticSemanticMemoryItem]:
         """
         List semantic memory items with various search methods.
@@ -775,6 +777,11 @@ class SemanticMemoryManager:
                     query_stmt, SemanticMemoryItem, filter_tags, scopes=scopes
                 )
 
+                if start_date is not None:
+                    query_stmt = query_stmt.where(SemanticMemoryItem.created_at >= start_date)
+                if end_date is not None:
+                    query_stmt = query_stmt.where(SemanticMemoryItem.created_at <= end_date)
+
                 if limit:
                     query_stmt = query_stmt.limit(limit)
                 result = await session.execute(query_stmt)
@@ -813,6 +820,11 @@ class SemanticMemoryManager:
                 base_query = apply_filter_tags_sqlalchemy(
                     base_query, SemanticMemoryItem, filter_tags, scopes=scopes
                 )
+
+                if start_date is not None:
+                    base_query = base_query.where(SemanticMemoryItem.created_at >= start_date)
+                if end_date is not None:
+                    base_query = base_query.where(SemanticMemoryItem.created_at <= end_date)
 
                 if search_method == "embedding":
                     embed_query = True

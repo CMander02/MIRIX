@@ -15,6 +15,12 @@ AGENT_CONFIGS = [
         "include_base_tools": False,
     },
     {
+        "name": "auto_dream_agent",
+        "agent_type": AgentType.auto_dream_agent,
+        "attr_name": "auto_dream_agent_state",
+        "include_base_tools": False,
+    },
+    {
         "name": "episodic_memory_agent",
         "agent_type": AgentType.episodic_memory_agent,
         "attr_name": "episodic_memory_agent_state",

@@ -49,4 +49,4 @@ htmlcov/
 test-results/
 test_*.db
 *.log
-.persist
+.persistagentspace/
